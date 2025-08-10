@@ -1,0 +1,79 @@
+/* ===== Reset / base */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:#fff;
+}
+
+/* ===== Fullscreen background from your <img> */
+body > img{
+  position:fixed; inset:0;
+  width:100vw; height:139vh;
+  object-fit:cover;          /* fill the screen */
+  object-position:center;    /* adjust if you want to reframe */
+  z-index:-2;                /* behind everything */
+}
+/* darken photo for contrast */
+body::after{
+  content:""; position:fixed; inset:0;
+  background:rgba(0,0,0,.45);
+  z-index:-1;
+}
+
+/* ===== Top bar */
+body::before{
+  content:""; position:fixed; left:0; right:0; top:0; height:72px;
+  background:#161616;
+  z-index:4;
+}
+
+/* Brand (left) */
+#lab{ position:fixed; top:18px; left:28px; z-index:5; }
+#lab h2{ font-size:28px; letter-spacing:.2px; font-weight:800; }
+
+/* Nav items (right) – you used separate <nav> tags */
+nav{
+  position:fixed; top:26px; z-index:5;
+  font-weight:600; font-size:18px; color:#e8e8e8; opacity:.95;
+  cursor:pointer;
+}
+nav:nth-of-type(1){ right:360px; }  /* Home */
+nav:nth-of-type(2){ right:270px; }  /* About */
+nav:nth-of-type(3){ right:170px; }  /* Services */
+nav:nth-of-type(4){ right:85px;  }  /* Contact */
+nav:nth-of-type(5){ right:10px;  }  /* Feedback */
+nav:hover{ opacity:1; }
+
+/* ===== Center hero headline */
+h1{
+  position:fixed; left:50%; transform:translateX(-50%);
+  width:90vw; max-width:1100px;
+  text-align:center; font-weight:800; line-height:1.15;
+  text-shadow:0 4px 14px rgba(0,0,0,.6);
+}
+h1:nth-of-type(1){ top:38vh; font-size:56px; }
+h1:nth-of-type(2){ top:48vh; font-size:56px; }
+
+/* ===== CTAs */
+.learnmore, .sub{
+  position:fixed; top:60vh; left:50%; transform:translateX(-50%);
+  padding:12px 22px; font-weight:700; border-radius:8px;
+  border:2px solid #fff; background:transparent; color:#fff;
+  box-shadow:0 6px 20px rgba(0,0,0,.25);
+}
+.sub{              /* filled white button */
+  margin-left:140px;            /* sits to the right of Learn More */
+  background:#fff; color:#111; border-color:#fff;
+}
+.learnmore{ margin-left:-100px; } /* sits to the left */
+.learnmore:hover{ background:rgba(255,255,255,.12); }
+.sub:hover{ filter:brightness(.92); }
+
+/* ===== Small screens */
+@media (max-width: 720px){
+  nav{ display:none; }                     /* keep it clean on mobile */
+  h1:nth-of-type(1), h1:nth-of-type(2){ font-size:36px; }
+  .learnmore{ margin-left:-84px; }
+  .sub{ margin-left:96px; }
+}
